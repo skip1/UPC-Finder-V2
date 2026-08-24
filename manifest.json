@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "UPC Finder For Resellers",
+  "version": "1.0.0",
+  "description": "Find UPCs instantly on supported stores and search them on Google or eBay. Free for product research.",
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.walmart.com/*",
+        "*://*.target.com/*",
+        "*://*.homedepot.com/*",
+        "*://*.lowes.com/*",
+        "*://*.costco.com/*",
+        "*://*.bestbuy.com/*",
+        "*://*.frontiercoop.com/*",
+        "*://*.amazon.com/*"
+      ],
+      "js": [
+        "upc.js",
+        "content-product.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle"
+    },
+
+    {
+      "matches": [
+        "*://*.walmart.com/search*",
+        "*://*.walmart.com/browse/*",
+        "*://*.walmart.com/shop/*",
+        "*://*.walmart.com/c/*",
+        "*://*.walmart.com/cp/*",
+        "*://*.walmart.com/my-items/*",
+        "*://*.target.com/*",
+        "*://*.bestbuy.com/site/*",
+        "*://*.bestbuy.com/discover",
+        "*://*.bestbuy.com/top-deals",
+        "*://*.costco.com/s*",
+        "*://*.homedepot.com/*",
+        "*://*.lowes.com/search*",
+        "*://*.lowes.com/pl/*",
+        "*://*.frontiercoop.com/*",
+         "*://*.amazon.com/*"
+      ],
+      "js": [
+        "upc.js",
+        "content-listing.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "host_permissions": [
+    "*://*.walmart.com/*",
+    "*://*.target.com/*",
+    "*://*.homedepot.com/*",
+    "*://*.lowes.com/*",
+    "*://*.costco.com/*",
+    "*://*.bestbuy.com/*",
+    "*://*.frontiercoop.com/*",
+    "*://*.amazon.com/dp/*",
+    "*://*.amazon.com/gp/product/*"
+  ]
+}
